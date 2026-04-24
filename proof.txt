@@ -1,0 +1,68 @@
+
+osboxes@osboxes:~$   curl https://qlrzf4u6qc.execute-api.us-east-2.amazonaws.com/production/node?name=World
+{"message":"HELLO WORLD FROM NODE!"}
+
+osboxes@osboxes:~$   curl https://qlrzf4u6qc.execute-api.us-east-2.amazonaws.com/production/python?name=World
+{"message": "Hello World from Python!", "timestamp": "2026-04-22T20:59:04.346206"}
+
+
+
+//WAF applied.  Note: WAF not supported on HTTP API, only on REST API.  Had to manually add routes in pieces.
+
+osboxes@osboxes:~$   curl  -ivs  "https://1ncii3z38a.execute-api.us-east-2.amazonaws.com/production/python?name=<script>alert(1)</script>"
+* Host 1ncii3z38a.execute-api.us-east-2.amazonaws.com:443 was resolved.
+* IPv6: (none)
+* IPv4: 3.22.144.185, 3.13.200.32, 18.117.200.113
+.
+.
+.
+* [HTTP/2] [1] [:path: /production/python?name=<script>alert(1)</script>]
+* [HTTP/2] [1] [user-agent: curl/8.15.0]
+* [HTTP/2] [1] [accept: */*]
+.
+.
+.
+< HTTP/2 400   // <--  The important part: blocked by WAF
+HTTP/2 400 
+< date: Thu, 23 Apr 2026 19:32:31 GMT
+date: Thu, 23 Apr 2026 19:32:31 GMT
+< content-length: 0
+content-length: 0
+.
+.
+.
+osboxes@osboxes:~$   for i in {1..150}; do curl https://1ncii3z38a.execute-api.us-east-2.amazonaws.com/production/node?name=Tes$i; echo -e "\n"; done
+
+.
+.
+.
+{"message":"HELLO TES84 FROM NODE!"}
+
+{"message":"HELLO TES85 FROM NODE!"}
+
+{"message":"HELLO TES86 FROM NODE!"}
+
+{"message":"HELLO TES87 FROM NODE!"}
+
+{"message":"HELLO TES88 FROM NODE!"}
+
+{"message":"HELLO TES89 FROM NODE!"}
+
+{"message":"HELLO TES90 FROM NODE!"}
+
+{"message":"HELLO TES91 FROM NODE!"}
+
+{"message":"HELLO TES92 FROM NODE!"}
+
+{"message":"Forbidden"}
+
+{"message":"Forbidden"}
+
+{"message":"Forbidden"}
+
+{"message":"Forbidden"}
+
+{"message":"Forbidden"}
+
+{"message":"Forbidden"}
+
